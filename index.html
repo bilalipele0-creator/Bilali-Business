@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bilali-business – Accessoires téléphone à Goma</title>
+<meta name="description" content="Power banks, câbles, pochettes et écouteurs à Goma, quartier Himbi. Commandez en ligne, la commande part sur WhatsApp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#f8f8f5;--card:#fff;--ink:#17211f;--mute:#5f6b68;--line:#dfe3df;--act:#0b6b5c;--act-ink:#fff;--warn:#b3361b;--ok:#0b6b5c;
+font-family:"Bricolage Grotesque",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;padding-bottom:96px}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+/* En-tête */
+header{padding:36px 0 24px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.tag{margin-top:12px;max-width:34ch;font-size:1.1rem}
+.meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px;color:var(--mute)}
+.badge{padding:4px 12px;border-radius:99px;font-weight:600;font-size:.9rem;border:1.5px solid}
+.badge.on{color:var(--ok);border-color:var(--ok)}.badge.off{color:var(--warn);border-color:var(--warn)}
+/* Recherche et onglets */
+.tools{padding:24px 0 8px;position:sticky;top:0;background:var(--bg);z-index:3}
+#q{width:100%;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.tab{flex:none;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:.95rem}
+.tab[aria-pressed="true"]{background:var(--act);border-color:var(--act);color:var(--act-ink)}
+/* Catalogue */
+.grid{display:grid;gap:14px;grid-template-columns:1fr;padding:16px 0 40px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
+.p{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sq{flex:none;width:72px;height:72px;border-radius:12px;display:grid;place-items:center;font-size:2rem;font-weight:800}
+.pb{flex:1;min-width:0;display:flex;flex-direction:column}
+.pb h3{font-size:1.05rem;font-weight:600;line-height:1.25}
+.pb .d{color:var(--mute);font-size:.9rem;margin:2px 0 8px;flex:1}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr b{font-size:1.2rem;font-weight:800}
+.q{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.q button{width:36px;height:36px;border:0;background:var(--card);font-size:1.2rem;font-weight:600}
+.q button:disabled{color:#b5bcb9;cursor:default}
+.q span{min-width:26px;text-align:center;font-weight:600}
+.q.has{border-color:var(--act)}
+.none{grid-column:1/-1;color:var(--mute);padding:24px 0}
+/* Comment ça marche */
+.how{padding:40px 0;border-top:1px solid var(--line)}
+.how h2,footer h2{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.steps{display:grid;gap:20px;padding:0;margin:0;list-style:none}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps h3{font-size:1.1rem;margin-bottom:4px}
+.steps p{color:var(--mute)}
+footer{background:var(--card);border-top:1px solid var(--line);padding:36px 0}
+footer p{margin-bottom:6px}
+footer a{color:var(--act);font-weight:600}
+/* Barre panier */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar small{display:block;color:var(--mute);line-height:1.2}
+.bar b{font-size:1.3rem;font-weight:800}
+.btn{border:0;background:var(--act);color:var(--act-ink);border-radius:12px;padding:13px 20px;font-weight:700}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* Volet */
+.ov{position:fixed;inset:0;background:rgba(10,20,18,.55);z-index:8;display:none}
+.ov.show{display:block}
+.sheet{position:fixed;z-index:9;left:0;right:0;bottom:0;max-height:92vh;background:var(--card);border-radius:20px 20px 0 0;display:none;flex-direction:column}
+.sheet.show{display:flex}
+@media(min-width:760px){.sheet{left:auto;top:0;width:440px;max-height:none;border-radius:0}}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:1.4rem;font-weight:800}
+.x{border:0;background:none;font-size:1.8rem;line-height:1;color:var(--mute)}
+.sb{overflow-y:auto;padding:8px 20px 20px;flex:1}
+.li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li span{color:var(--mute);font-size:.9rem}
+label,legend{display:block;font-weight:600;font-size:.92rem;margin:16px 0 6px;padding:0}
+fieldset{border:0;padding:0;margin:0}
+input[type=text],input[type=tel],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 8px;font-weight:400}
+.opt input{accent-color:var(--act)}
+.sum{margin-top:18px}
+.sum div{display:flex;justify-content:space-between;padding:4px 0}
+.sum .t{font-size:1.25rem;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.note{margin-top:14px;padding:12px 14px;border-radius:10px;background:#fbeee9;color:var(--warn);font-size:.92rem}
+.err{color:var(--warn);min-height:1.3em;margin-top:10px;font-size:.92rem}
+.sf{padding:14px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.sf .btn{width:100%;padding:15px}
+@media(prefers-reduced-motion:no-preference){.sheet.show{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+<h1 id="nom"></h1>
+<p class="tag" id="tagline"></p>
+<div class="meta"><span id="lieu"></span><span class="badge" id="badge"></span></div>
+</div></header>
+
+<div class="w">
+<div class="tools">
+<input id="q" type="search" placeholder="Chercher un produit" aria-label="Chercher un produit">
+<div class="tabs" id="tabs" role="group" aria-label="Catégories"></div>
+</div>
+<main class="grid" id="grid" aria-live="polite"></main>
+
+<section class="how">
+<h2>Comment ça marche</h2>
+<ol class="steps">
+<li><h3>1. Choisissez</h3><p>Ajoutez vos produits au panier avec le bouton +.</p></li>
+<li><h3>2. Remplissez</h3><p>Indiquez livraison ou retrait, votre nom, votre téléphone et votre adresse.</p></li>
+<li><h3>3. Envoyez sur WhatsApp</h3><p>Votre commande arrive chez nous, nous la confirmons et vous la livrons ou vous l’attendez en boutique.</p></li>
+</ol>
+</section>
+</div>
+
+<footer><div class="w">
+<h2 id="fnom"></h2>
+<p id="fadr"></p>
+<p>WhatsApp : <a id="ftel" href="#"></a></p>
+<div id="fhours"></div>
+</div></footer>
+
+<div class="bar"><div class="in">
+<div><small id="bn">Panier vide</small><b id="bt"></b></div>
+<button class="btn" id="bopen" disabled>Voir le panier</button>
+</div></div>
+
+<div class="ov" id="ov"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+<div class="sh"><h2 id="st">Votre commande</h2><button class="x" id="xc" aria-label="Fermer">×</button></div>
+<form class="sb" id="f" novalidate>
+<div id="lines"></div>
+<fieldset><legend>Comment recevoir votre commande ?</legend>
+<label class="opt"><input type="radio" name="mode" value="liv" checked> Livraison</label>
+<label class="opt"><input type="radio" name="mode" value="ret"> <span id="retl"></span></label>
+</fieldset>
+<div id="zbox"><label for="zone">Zone de livraison</label><select id="zone"></select></div>
+<label for="nm">Votre nom</label><input id="nm" type="text" autocomplete="name">
+<label for="tl">Votre téléphone</label><input id="tl" type="tel" autocomplete="tel" placeholder="+243 …">
+<div id="abox"><label for="ad">Adresse de livraison</label><textarea id="ad" rows="2" placeholder="Quartier, avenue, repère"></textarea></div>
+<label for="rm">Remarque (facultatif)</label><input id="rm" type="text" placeholder="Modèle de téléphone, couleur, etc.">
+<div class="sum" id="sum"></div>
+<div class="note" id="closed" hidden></div>
+<div class="err" id="err" role="alert"></div>
+</form>
+<div class="sf"><button class="btn" id="send" type="button">Commander sur WhatsApp</button></div>
+</aside>
+
+<script>
+/* =====================================================================
+   CONFIG : tout ce que le commerçant peut modifier est ici.
+   Ne changez que ce qui est entre guillemets ou les nombres.
+   ===================================================================== */
+var CONFIG = {
+  // Nom affiché en haut, dans le pied de page et dans le message WhatsApp
+  nom: "bilali-business",
+
+  // Phrase sous le nom : ce que vous vendez et pour qui
+  tagline: "Power banks, câbles, pochettes et écouteurs pour les propriétaires de smartphones.",
+
+  // Lieu affiché sous le nom et dans le pied de page
+  quartier: "Himbi",
+  ville: "Goma",
+
+  // Numéro WhatsApp qui reçoit les commandes : indicatif pays + numéro, sans + ni espaces
+  whatsapp: "243979978768",
+  // Numéro tel qu’il s’affiche à l’écran
+  telAffiche: "+243 979 978 768",
+
+  // Symbole de la monnaie (les prix ci-dessous sont dans cette monnaie)
+  devise: "$",
+
+  // Préfixe des numéros de commande (ex. BB-0412-7391)
+  prefixeCommande: "BB",
+
+  // Fuseau horaire de la boutique (Goma = Africa/Lubumbashi)
+  fuseau: "Africa/Lubumbashi",
+
+  // Horaires. jours : 0 = dimanche, 1 = lundi … 6 = samedi.
+  // ouvre / ferme au format "HH:MM". Ajoutez ou retirez des lignes si besoin.
+  horaires: [
+    { jours: [1, 2, 3, 4, 5, 6], libelle: "Lundi au samedi", ouvre: "08:00", ferme: "19:00" },
+    { jours: [0],                libelle: "Dimanche",        ouvre: "14:00", ferme: "19:00" }
+  ],
+
+  // Retrait en boutique (toujours proposé). frais : 0 = gratuit
+  retrait: { libelle: "Retrait en boutique à Himbi", frais: 0 },
+
+  // Zones de livraison. frais = montant ajouté au total (0 = gratuit)
+  zones: [
+    { id: "centre", nom: "Centre-ville", frais: 0 },
+    { id: "peri",   nom: "Périphérie",   frais: 0 }
+  ],
+
+  // Catégories (les onglets). Le nom doit être écrit à l’identique dans les produits.
+  categories: ["Power banks", "Câbles", "Pochettes", "Écouteurs"],
+
+  // Produits : id unique (un nombre jamais réutilisé), nom, cat (catégorie),
+  // desc (courte description), prix (nombre, sans symbole)
+  produits: [
+    { id: 1,  nom: "Power bank 10 000 mAh", cat: "Power banks", desc: "Format poche, deux sorties USB.",        prix: 15 },
+    { id: 2,  nom: "Power bank 20 000 mAh", cat: "Power banks", desc: "Charge rapide, plusieurs recharges.",    prix: 25 },
+    { id: 3,  nom: "Câble USB-C",           cat: "Câbles",      desc: "1 mètre, charge et transfert.",          prix: 4 },
+    { id: 4,  nom: "Câble Lightning",       cat: "Câbles",      desc: "1 mètre, pour iPhone.",                  prix: 5 },
+    { id: 5,  nom: "Câble micro-USB",       cat: "Câbles",      desc: "Pour les smartphones plus anciens.",     prix: 3 },
+    { id: 6,  nom: "Pochette silicone",     cat: "Pochettes",   desc: "Souple. Précisez votre modèle.",         prix: 5 },
+    { id: 7,  nom: "Pochette antichoc",     cat: "Pochettes",   desc: "Coins renforcés. Précisez le modèle.",   prix: 8 },
+    { id: 8,  nom: "AirPods",               cat: "Écouteurs",   desc: "Sans fil, avec boîtier de charge.",      prix: 20 },
+    { id: 9,  nom: "Écouteurs filaires",    cat: "Écouteurs",   desc: "Jack 3,5 mm ou USB-C.",                  prix: 3 }
+  ]
+};
+/* ===================== Fin de la configuration ===================== */
+
+var C = CONFIG, KEY = "cmd_" + C.nom, cart = {}, cat = "Toutes", term = "";
+function $(i) { return document.getElementById(i) }
+function money(n) { return C.devise + (n % 1 ? n.toFixed(2) : n) }
+function byId(id) { return C.produits.filter(function (p) { return p.id === id })[0] }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+
+/* Panier enregistré dans le navigateur */
+function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || "{}"); for (var k in s) if (byId(+k) && s[k] > 0) cart[k] = s[k] } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)) } catch (e) {} }
+
+/* Ouvert / fermé selon l’heure de la boutique */
+function minutes(h) { var a = h.split(":"); return +a[0] * 60 + +a[1] }
+function isOpen() {
+  var p = new Intl.DateTimeFormat("en-US", { timeZone: C.fuseau, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()), o = {};
+  p.forEach(function (x) { o[x.type] = x.value });
+  var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(o.weekday), now = +o.hour * 60 + +o.minute;
+  return C.horaires.some(function (h) { return h.jours.indexOf(day) > -1 && now >= minutes(h.ouvre) && now < minutes(h.ferme) });
+}
+function hLabel(h) { return h.replace(":00", "h").replace(":", "h") }
+function renderStatus() {
+  var o = isOpen(), b = $("badge");
+  b.textContent = o ? "Ouvert" : "Fermé"; b.className = "badge " + (o ? "on" : "off");
+  var c = $("closed"); c.hidden = o;
+  c.textContent = "La boutique est fermée en ce moment. Votre commande sera traitée à l’ouverture.";
+}
+
+/* Affichage */
+function tint(name) { var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360; return "background:hsl(" + h + ",38%,86%);color:hsl(" + h + ",45%,28%)" }
+function renderTabs() {
+  $("tabs").innerHTML = ["Toutes"].concat(C.categories).map(function (c) {
+    return '<button class="tab" data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>"
+  }).join("");
+}
+function renderGrid() {
+  var t = term.toLowerCase();
+  var list = C.produits.filter(function (p) { return (cat === "Toutes" || p.cat === cat) && (p.nom + " " + p.desc).toLowerCase().indexOf(t) > -1 });
+  $("grid").innerHTML = list.length ? list.map(function (p) {
+    var n = cart[p.id] || 0;
+    return '<article class="p"><div class="sq" style="' + tint(p.nom) + '" aria-hidden="true">' + esc(p.nom.charAt(0).toUpperCase()) + '</div><div class="pb"><h3>' + esc(p.nom) + '</h3><p class="d">' + esc(p.desc) + '</p><div class="pr"><b>' + money(p.prix) + '</b><div class="q' + (n ? " has" : "") + '"><button data-m="' + p.id + '" aria-label="Retirer un ' + esc(p.nom) + '"' + (n ? "" : " disabled") + '>−</button><span>' + n + '</span><button data-a="' + p.id + '" aria-label="Ajouter un ' + esc(p.nom) + '">+</button></div></div></div></article>';
+  }).join("") : '<p class="none">Aucun produit ne correspond à votre recherche.</p>';
+}
+function sub() { var s = 0; for (var k in cart) s += cart[k] * byId(+k).prix; return s }
+function count() { var n = 0; for (var k in cart) n += cart[k]; return n }
+function mode() { return document.querySelector('input[name="mode"]:checked').value }
+function fee() { if (mode() === "ret") return C.retrait.frais; var z = C.zones.filter(function (z) { return z.id === $("zone").value })[0]; return z ? z.frais : 0 }
+function renderBar() { var n = count(); $("bn").textContent = n ? n + (n > 1 ? " articles" : " article") : "Panier vide"; $("bt").textContent = n ? money(sub()) : ""; $("bopen").disabled = !n }
+function renderSheet() {
+  var h = ""; for (var k in cart) { var p = byId(+k); h += '<div class="li"><div>' + cart[k] + " × " + esc(p.nom) + "<span><br>" + money(p.prix) + " l’unité</span></div><b>" + money(cart[k] * p.prix) + "</b></div>" }
+  $("lines").innerHTML = h;
+  var liv = mode() === "liv"; $("zbox").style.display = liv ? "" : "none"; $("abox").style.display = liv ? "" : "none";
+  var f = fee();
+  $("sum").innerHTML = "<div><span>Sous-total</span><span>" + money(sub()) + "</span></div><div><span>" + (liv ? "Livraison" : "Retrait") + "</span><span>" + (f ? money(f) : "Gratuit") + '</span></div><div class="t"><span>Total</span><span>' + money(sub() + f) + "</span></div>";
+}
+function render() { renderGrid(); renderBar(); if ($("sheet").classList.contains("show")) renderSheet() }
+function change(id, d) { var n = (cart[id] || 0) + d; if (n > 0) cart[id] = n; else delete cart[id]; save(); render(); if (!count()) closeSheet() }
+
+/* Volet du panier */
+function openSheet() { renderSheet(); renderStatus(); $("err").textContent = ""; $("ov").classList.add("show"); $("sheet").classList.add("show"); $("nm").focus() }
+function closeSheet() { $("ov").classList.remove("show"); $("sheet").classList.remove("show") }
+
+/* Envoi sur WhatsApp */
+function send() {
+  var liv = mode() === "liv", nm = $("nm").value.trim(), tl = $("tl").value.trim(), ad = $("ad").value.trim(), rm = $("rm").value.trim();
+  if (!count()) return;
+  if (!nm) return fail("Entrez votre nom.", "nm");
+  if (tl.replace(/\D/g, "").length < 9) return fail("Entrez un numéro de téléphone valide.", "tl");
+  if (liv && !ad) return fail("Entrez votre adresse de livraison.", "ad");
+  var d = new Date(), no = C.prefixeCommande + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + Math.floor(1000 + Math.random() * 9000);
+  var f = fee(), zn = C.zones.filter(function (z) { return z.id === $("zone").value })[0];
+  var m = "Commande " + no + " – " + C.nom + "\n\n";
+  for (var k in cart) { var p = byId(+k); m += cart[k] + " × " + p.nom + " : " + money(cart[k] * p.prix) + "\n" }
+  m += "\nSous-total : " + money(sub()) + "\n";
+  m += (liv ? "Livraison (" + zn.nom + ") : " : "Retrait en boutique : ") + (f ? money(f) : "gratuit") + "\n";
+  m += "Total : " + money(sub() + f) + "\n\nNom : " + nm + "\nTéléphone : " + tl + "\n";
+  m += liv ? "Adresse : " + ad + "\n" : C.retrait.libelle + "\n";
+  if (rm) m += "Remarque : " + rm + "\n";
+  if (!isOpen()) m += "\n(Commande envoyée hors des horaires d’ouverture.)";
+  window.location.href = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(m);
+}
+function fail(t, id) { $("err").textContent = t; $(id).focus() }
+
+/* Initialisation */
+function init() {
+  document.title = C.nom + " – Accessoires téléphone à " + C.ville;
+  $("nom").textContent = C.nom; $("fnom").textContent = C.nom; $("tagline").textContent = C.tagline;
+  $("lieu").textContent = C.quartier + ", " + C.ville; $("fadr").textContent = C.quartier + ", " + C.ville;
+  $("ftel").textContent = C.telAffiche; $("ftel").href = "https://wa.me/" + C.whatsapp;
+  $("retl").textContent = C.retrait.libelle + (C.retrait.frais ? " (" + money(C.retrait.frais) + ")" : " (gratuit)");
+  $("zone").innerHTML = C.zones.map(function (z) { return '<option value="' + z.id + '">' + esc(z.nom) + " – " + (z.frais ? money(z.frais) : "gratuit") + "</option>" }).join("");
+  $("fhours").innerHTML = C.horaires.map(function (h) { return "<p>" + esc(h.libelle) + " : " + hLabel(h.ouvre) + " à " + hLabel(h.ferme) + "</p>" }).join("");
+  load(); renderTabs(); render(); renderStatus(); setInterval(renderStatus, 60000);
+}
+$("q").addEventListener("input", function () { term = this.value; renderGrid() });
+$("tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { cat = b.dataset.c; renderTabs(); renderGrid() } });
+$("grid").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.a) change(+b.dataset.a, 1); if (b.dataset.m) change(+b.dataset.m, -1) });
+$("bopen").onclick = openSheet; $("xc").onclick = closeSheet; $("ov").onclick = closeSheet; $("send").onclick = send;
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet() });
+$("f").addEventListener("change", function () { renderSheet() });
+$("f").addEventListener("submit", function (e) { e.preventDefault(); send() });
+init();
+</script>
+</body>
+</html>
